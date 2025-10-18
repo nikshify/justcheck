@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>जुल्फिकार आफताब | BSP | सुगौली विधान सभा</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bsp: {
+              primary: '#0033A0',
+              dark: '#002277',
+              light: '#E6F0FF'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap');
+    body {
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      scroll-behavior: smooth; /* Smooth scrolling */
+    }
+    .bsp-elephant::before {
+      content: "🐘";
+      font-size: 1.2rem;
+    }
+    .gallery-placeholder {
+      background-color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #4a5568;
+      font-size: 0.875rem;
+    }
+    .profile-image {
+      width: 150px;
+      height: 150px;
+      object-fit: cover;
+      border: 4px solid white;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      margin: 0 auto 1rem;
+      border-radius: 50%; /* Ensure it's circular */
+    }
+    .image-upload-container {
+      position: relative;
+      cursor: pointer;
+    }
+    .image-upload-container input[type="file"] {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+    /* Animation for the profile image */
+    @keyframes float {
+      0% { transform: translateY(0px) rotate(0deg); }
+      25% { transform: translateY(-8px) rotate(2deg); }
+      50% { transform: translateY(-12px) rotate(0deg); }
+      75% { transform: translateY(-8px) rotate(-2deg); }
+      100% { transform: translateY(0px) rotate(0deg); }
+    }
+    .profile-image.animated {
+      animation: float 4s ease-in-out infinite;
+      transition: transform 0.3s ease; /* Smooth hover effect */
+    }
+    .profile-image.animated:hover {
+       transform: scale(1.05); /* Slight scale on hover */
+    }
+    /* Professional animations for sections */
+    .section-fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+    .section-fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    /* Gallery item animation */
+    .gallery-item {
+      opacity: 0;
+      transform: scale(0.9);
+      transition: opacity 0.5s ease-out, transform 0.5s ease-out, box-shadow 0.3s ease;
+    }
+    .gallery-item.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .gallery-item:hover {
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      transform: scale(1.03);
+    }
+    /* Button animation */
+    .cta-button {
+      transition: all 0.3s ease;
+    }
+    .cta-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    }
+    .cta-button:active {
+      transform: translateY(1px);
+    }
+    /* Achievement card animation */
+    .achievement-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .achievement-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+  <!-- Hero Section -->
+  <header class="bg-gradient-to-r from-bsp-primary to-bsp-dark text-white">
+   
+<div class="container mx-auto px-4 py-12 text-center">
+  <!-- Neta Ji ka ek animated pic chahiye, 3:4 ratio me -->
+  <div class="flex justify-center mb-4">
+   
+    <img id="profileImage" src="hero.jpg" alt="जुल्फिकार आफताब - प्रोफाइल फोटो" class="w-36 h-48 object-cover  shadow-lg animated mx-auto">
+  
+  </div>
+  <div class="text-4xl mb-2">जय भीम!</div>
+  <h1 class="text-3xl md:text-4xl font-bold mb-4">जुल्फिकार आफताब</h1>
+  <p class="text-xl mb-2">बहुजन समाज पार्टी (BSP) के प्रत्याशी</p>
+  <p class="text-lg mb-4">सुगौली विधान सभा क्षेत्र</p>
+  <div class="bg-white text-bsp-primary font-bold py-2 px-6 rounded-full inline-flex items-center gap-2">
+    <i class="fas fa-calendar-check"></i>
+    नामांकन तिथि: 20 अक्टूबर, 2025
+  </div>
+  <div class="mt-6 text-2xl">
+    <span class="bsp-elephant mr-2"></span> चुनाव चिह्न: हाथी
+  </div>
+</div>
+  </header>
+
+  <!-- Introduction -->
+  <section id="intro" class="section-fade-in container mx-auto px-4 py-10">
+    <div class="max-w-3xl mx-auto bg-white p-6 rounded-lg shadow-md">
+      <h2 class="text-2xl font-bold text-bsp-primary mb-4">परिचय</h2>
+      <p class="text-lg leading-relaxed">
+        जुल्फिकार आफताब — बहुजन समाज पार्टी के प्रत्याशी, सुगौली विधान सभा। जनता के आशीर्वाद से मुझे चुनाव चिह्न "हाथी" प्राप्त हुआ है और मेरा नामांकन 20 अक्टूबर को होगा।
+        मैं सुगौली एवं आसपास के क्षेत्रों के विकास के लिए समर्पित हूँ — विशेषकर शिक्षा, स्वास्थ्य, बुनियादी ढांचा और सामाजिक न्याय पर काम करना मेरा मुख्य लक्ष्य है।
+      </p>
+    </div>
+  </section>
+
+  <!-- Achievements -->
+  <section id="achievements" class="section-fade-in bg-bsp-light py-10">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl font-bold text-center text-bsp-primary mb-8">मेरे प्रमुख कार्य</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="achievement-card bg-white p-5 rounded-lg shadow">
+          <h3 class="font-bold text-lg text-bsp-primary mb-2">बंगरी नदी पर पुल निर्माण</h3>
+          <p>योगवालिया घाट, बैरिया पंचायत, रामगढ़वा प्रखण्ड — सुगौली के लिए आवश्यक पुल के लिए प्रयास जारी।</p>
+        </div>
+        <div class="achievement-card bg-white p-5 rounded-lg shadow">
+          <h3 class="font-bold text-lg text-bsp-primary mb-2">आंगनबाड़ी कार्यकर्ताओं का समर्थन</h3>
+          <p>सेविका का वेतन ₹9,000 और सहायिका का ₹4,500 करने की मांग सफल।</p>
+        </div>
+        <div class="achievement-card bg-white p-5 rounded-lg shadow">
+          <h3 class="font-bold text-lg text-bsp-primary mb-2">डिग्री कॉलेज एवं प्रखण्ड दर्जा</h3>
+          <p>सुगौली में डिग्री कॉलेज और रघुनाथपुर को प्रखण्ड बनाने की मांग जारी।</p>
+        </div>
+        <div class="achievement-card bg-white p-5 rounded-lg shadow">
+          <h3 class="font-bold text-lg text-bsp-primary mb-2">केसरिया महोत्सव</h3>
+          <p>स्थानीय संस्कृति को बढ़ावा देने हेतु आयोजन एवं राज्य स्तरीय अतिथियों का स्वागत।</p>
+        </div>
+        <div class="achievement-card bg-white p-5 rounded-lg shadow">
+          <h3 class="font-bold text-lg text-bsp-primary mb-2">बाढ़ पीड़ितों के लिए सहायता</h3>
+          <p>किसानों को फसल क्षति हेतु ₹8,500 से ₹22,500 प्रति हेक्टेयर अनुदान सुनिश्चित करने का प्रयास।</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+ <!-- Photo Gallery -->
+<section id="gallery" class="section-fade-in py-10 bg-white">
+  <div class="container mx-auto px-4">
+    <h2 class="text-3xl font-bold text-center text-bsp-primary mb-8">हमारी गैलरी</h2>
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+      <!-- Photo 1 -->
+      <figure class="gallery-item aspect-square overflow-hidden rounded-lg shadow flex flex-col"> <!-- Added flex flex-col -->
+        <div class="relative flex-grow"> <!-- Added relative and flex-grow -->
+          <img src="gallery-1.jpg" alt="रैली – सुगौली" class="w-full h-full object-cover">
+        </div>
+        <figcaption class="text-xs text-gray-600 p-2 text-center bg-gray-100"> <!-- Added caption -->
+          रैली – सुगौली
+        </figcaption>
+      </figure>
+      <!-- Photo 2 -->
+      <figure class="gallery-item aspect-square overflow-hidden rounded-lg shadow flex flex-col"> <!-- Added flex flex-col -->
+        <div class="relative flex-grow"> <!-- Added relative and flex-grow -->
+          <img src="gallery-2.jpg" alt="पुल निर्माण स्थल" class="w-full h-full object-cover">
+        </div>
+        <figcaption class="text-xs text-gray-600 p-2 text-center bg-gray-100"> <!-- Added caption -->
+          पुल निर्माण स्थल
+        </figcaption>
+      </figure>
+      <!-- Photo 3 -->
+      <figure class="gallery-item aspect-square overflow-hidden rounded-lg shadow flex flex-col"> <!-- Added flex flex-col -->
+        <div class="relative flex-grow"> <!-- Added relative and flex-grow -->
+          <img src="gallery-3.jpg" alt="केसरिया महोत्सव" class="w-full h-full object-cover">
+        </div>
+        <figcaption class="text-xs text-gray-600 p-2 text-center bg-gray-100"> <!-- Added caption -->
+          केसरिया महोत्सव
+        </figcaption>
+      </figure>
+      <!-- Photo 4 -->
+      <figure class="gallery-item aspect-square overflow-hidden rounded-lg shadow flex flex-col"> <!-- Added flex flex-col -->
+        <div class="relative flex-grow"> <!-- Added relative and flex-grow -->
+          <img src="gallery-4.jpg" alt="Iftar बैठक" class="w-full h-full object-cover">
+        </div>
+        <figcaption class="text-xs text-gray-600 p-2 text-center bg-gray-100"> <!-- Added caption -->
+          Iftar बैठक
+        </figcaption>
+      </figure>
+      <!-- Photo 5 -->
+      <figure class="gallery-item aspect-square overflow-hidden rounded-lg shadow flex flex-col"> <!-- Added flex flex-col -->
+        <div class="relative flex-grow"> <!-- Added relative and flex-grow -->
+          <img src="cricket.jpg" alt="क्रिकेट लीग" class="w-full h-full object-cover">
+        </div>
+        <figcaption class="text-xs text-gray-600 p-2 text-center bg-gray-100"> <!-- Added caption -->
+          क्रिकेट लीग
+        </figcaption>
+      </figure>
+      <!-- Photo 6 -->
+      <figure class="gallery-item aspect-square overflow-hidden rounded-lg shadow flex flex-col"> <!-- Added flex flex-col -->
+        <div class="relative flex-grow"> <!-- Added relative and flex-grow -->
+          <img src="gallery-6.jpg" alt="स्थानीय बैठक" class="w-full h-full object-cover">
+        </div>
+        <figcaption class="text-xs text-gray-600 p-2 text-center bg-gray-100"> <!-- Added caption -->
+          स्थानीय बैठक
+        </figcaption>
+      </figure>
+      <!-- Photo 7 -->
+      <figure class="gallery-item aspect-square overflow-hidden rounded-lg shadow flex flex-col"> <!-- Added flex flex-col -->
+        <div class="relative flex-grow"> <!-- Added relative and flex-grow -->
+          <img src="gallery-7.jpg" alt="बाढ़ राहत कार्य" class="w-full h-full object-cover">
+        </div>
+        <figcaption class="text-xs text-gray-600 p-2 text-center bg-gray-100"> <!-- Added caption -->
+          बाढ़ राहत कार्य
+        </figcaption>
+      </figure>
+      <!-- Photo 8 -->
+      <figure class="gallery-item aspect-square overflow-hidden rounded-lg shadow flex flex-col"> <!-- Added flex flex-col -->
+        <div class="relative flex-grow"> <!-- Added relative and flex-grow -->
+          <img src="gallery-8.jpg" alt="जन समर्थन" class="w-full h-full object-cover">
+        </div>
+        <figcaption class="text-xs text-gray-600 p-2 text-center bg-gray-100"> <!-- Added caption -->
+          जन समर्थन
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+  <!-- Vision -->
+  <section id="vision" class="section-fade-in container mx-auto px-4 py-10">
+    <h2 class="text-3xl font-bold text-center text-bsp-primary mb-8">मेरी प्रतिबद्धताएँ</h2>
+    <div class="max-w-3xl mx-auto space-y-4">
+      <div class="flex items-start gap-3">
+        <i class="fas fa-check-circle text-bsp-primary mt-1"></i>
+        <p>सुगौली में डिग्री कॉलेज की स्थापना और स्कूल-कॉलेज बुनियादी ढांचे में सुधार।</p>
+      </div>
+      <div class="flex items-start gap-3">
+        <i class="fas fa-check-circle text-bsp-primary mt-1"></i>
+        <p>पुल, सड़क और जल निकासी परियोजनाओं को तेजी से क्रियान्वित करना।</p>
+      </div>
+      <div class="flex items-start gap-3">
+        <i class="fas fa-check-circle text-bsp-primary mt-1"></i>
+        <p>बाढ़ प्रभावितों और किसानों को तत्काल मुआवजा व अनुदान सुनिश्चित करना।</p>
+      </div>
+      <div class="flex items-start gap-3">
+        <i class="fas fa-check-circle text-bsp-primary mt-1"></i>
+        <p>महिला सशक्तिकरण एवं आंगनबाड़ी केंद्रों का उन्नयन।</p>
+      </div>
+      <div class="flex items-start gap-3">
+        <i class="fas fa-check-circle text-bsp-primary mt-1"></i>
+        <p>खेल एवं सांस्कृतिक आयोजनों के माध्यम से स्थानीय रोजगार के अवसर पैदा करना।</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="bg-bsp-primary text-white py-12">
+    <div class="container mx-auto px-4 text-center">
+      <h2 class="text-2xl md:text-3xl font-bold mb-6">आओ, मिलकर बनाएं सुगौली का भविष्य!</h2>
+      <p class="mb-6 max-w-2xl mx-auto">आपका समर्थन हमारी ताकत है। स्वयंसेवक बनें या सीधे WhatsApp पर संपर्क करें।</p>
+      
+      <!-- WhatsApp Button -->
+      <div class="mb-8">
+        <a href="https://wa.me/9111911759?text=%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A4%AF%E0%A4%82%E0%A4%B8%E0%A5%87%E0%A4%B5%E0%A4%95+%E0%A4%AC%E0%A4%A8%E0%A4%A8%E0%A4%BE+%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%A4%E0%A4%BE+%E0%A4%B9%E0%A5%82%E0%A4%82%E0%A5%A4" target="_blank" class="cta-button inline-flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-6 rounded-full shadow-lg">
+          <i class="fab fa-whatsapp text-2xl"></i>
+          <span>WhatsApp पर संपर्क करें</span>
+        </a>
+        <p class="mt-2 text-sm opacity-90">* कैंपेन टीम से सीधे बात करें</p>
+      </div>
+
+      <!-- Volunteer Form -->
+      <div class="bg-white text-gray-800 max-w-lg mx-auto p-6 rounded-lg shadow-lg">
+        <h3 class="font-bold text-lg mb-4 text-bsp-primary">स्वयंसेवक बनें</h3>
+        <form id="volunteerForm" class="space-y-3">
+          <input type="text" placeholder="नाम" class="w-full px-4 py-2 border rounded" required />
+          <input type="tel" placeholder="मोबाइल नंबर" class="w-full px-4 py-2 border rounded" required />
+          <textarea placeholder="संदेश (वैकल्पिक)" class="w-full px-4 py-2 border rounded" rows="2"></textarea>
+          <button type="submit" class="w-full cta-button bg-bsp-primary text-white py-2 rounded font-bold hover:bg-bsp-dark transition">
+            जुड़ें
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-white py-6 text-center">
+    <p>© 2025 जुल्फिकार आफताब | बहुजन समाज पार्टी, सुगौली विधान सभा</p>
+    <p class="mt-1 text-sm">जय भीम! समता, न्याय और विकास का संकल्प</p>
+    <div class="mt-3">
+      <a href="https://wa.me/9111911759?text=%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A4%AF%E0%A4%82%E0%A4%B8%E0%A5%87%E0%A4%B5%E0%A4%95+%E0%A4%AC%E0%A4%A8%E0%A4%A8%E0%A4%BE+%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%A4%E0%A4%BE+%E0%A4%B9%E0%A5%82%E0%A4%82%E0%A5%A4" target="_blank" class="inline-flex items-center gap-1 text-green-400 hover:text-green-300">
+        <i class="fab fa-whatsapp"></i> हमसे WhatsApp पर संपर्क करें
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    const whatsappNumber = "9111911759";
+
+    document.querySelectorAll('a[href^="https://wa.me/"]').forEach(link => {
+      const message = "स्वयंसेवक बनना चाहता हूँ।";
+      link.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+    });
+
+    document.getElementById('volunteerForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const message = "नया स्वयंसेवक फॉर्म जमा किया गया। नाम: " + this.querySelector('input[type="text"]').value + ", मोबाइल: " + this.querySelector('input[type="tel"]').value + (this.querySelector('textarea').value ? ", संदेश: " + this.querySelector('textarea').value : "");
+      window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`, '_blank');
+      alert('धन्यवाद! आपका संदेश प्राप्त हुआ। हम शीघ्र संपर्क करेंगे।');
+      this.reset();
+    });
+
+    function handleProfileImageUpload(event) {
+      const file = event.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          document.getElementById('profileImage').src = e.target.result;
+          document.getElementById('profileImage').classList.add('animated');
+        }
+        reader.readAsDataURL(file);
+      }
+    }
+
+    // Intersection Observer for animations
+    document.addEventListener('DOMContentLoaded', function() {
+      const observerOptions = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.1
+      };
+
+      const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll('.section-fade-in, .achievement-card, .gallery-item').forEach(el => {
+        observer.observe(el);
+      });
+    });
+  </script>
+
+</body>
+</html>
